@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Save Energy</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+  </head>
+  <body id="body">
+    <!-- Language Selector [language] -->
+    <div id="langSelect">
+      <div id="language">
+        <label
+          ><input
+            type="radio"
+            onclick="val('English')"
+            name="lang"
+            id="en"
+            value="English"
+          /><span>E</span></label
+        >
+        <label
+          ><input
+            type="radio"
+            onclick="val('Hindi')"
+            name="lang"
+            id="hi"
+            value="Hindi"
+          /><span>H</span></label
+        >
+        <label
+          ><input
+            type="radio"
+            onclick="val('Gujrati')"
+            name="lang"
+            id="gu"
+            value="Gujrati"
+          /><span>G</span></label
+        >
+      </div>
+    </div>
+
+    <!-- Home Button [left-corner] -->
+    <a
+      href="./index.html"
+      class="home-btn left-corners"
+      id="homeBtn"
+      style="opacity: 0; pointer-events: none"
+    >
+      <img src="./assets/images/home button.png" alt="home" />
+    </a>
+
+    <div class="main-container">
+      <!-- Sky Background (fills full screen) -->
+      <img src="./assets/images/bg.png" alt="" class="bg-sky" />
+
+      <!-- Scene: all elements inside one bottom-anchored group -->
+      <div class="earth-group">
+        <!-- Clouds -->
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-1" />
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-2" />
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-3" />
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-4" />
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-5" />
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-6" />
+
+        <!-- Leaves -->
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-1" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-2" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-3" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-4" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-5" />
+
+        <!-- Flowers -->
+        <img src="./assets/images/flower.png" alt="" class="flower flower-1" />
+        <img src="./assets/images/flower.png" alt="" class="flower flower-2" />
+
+        <!-- Earth Globe -->
+        <img src="./assets/images/full.png" alt="" class="earth-img" />
+
+        <!-- Trees -->
+        <img src="./assets/images/trees1.png" alt="" class="tree tree-1" />
+        <img src="./assets/images/trees2.png" alt="" class="tree tree-2" />
+        <img src="./assets/images/trees3.png" alt="" class="tree tree-3" />
+
+        <!-- Illustration Elements -->
+        <img
+          src="./assets/images/windmill.png"
+          alt="windmill"
+          class="illus windmill"
+        />
+        <img src="./assets/images/cycle.png" alt="cycle" class="illus cycle" />
+        <img src="./assets/images/bulb.png" alt="bulb" class="illus bulb" />
+        <img src="./assets/images/panel.png" alt="panel" class="illus panel" />
+
+        <!-- Title -->
+        <div class="title-large" id="titleLarge">
+          <span class="english">SAVE ENERGY</span>
+          <span class="hindi">ऊर्जा संरक्षण</span>
+          <span class="gujrati">ઊર્જા સંરક્ષણ </span>
+        </div>
+
+        <!-- Click Here Button -->
+        <button class="click-btn" id="clickBtn" onclick="goToMenu()">
+          <span class="english">Click </span>
+          <span class="hindi"> क्लिक </span>
+          <span class="gujrati"> ક્લિक </span>
+        </button>
+
+        <!-- Menu: 5 Cards -->
+        <div class="menu-cards" id="menuCards">
+          <a href="./conservation.html" class="menu-card card-1">
+            <div class="card-num">1</div>
+            <div class="card-body">
+              <span class="english">What is Energy Conservation? </span>
+              <span class="hindi">ऊर्जा संरक्षण क्या है? </span>
+              <span class="gujrati">ઉર્જા સંરક્ષણ શું છે? </span>
+            </div>
+          </a>
+
+          <a href="./why.html" class="menu-card card-2">
+            <div class="card-num">2</div>
+            <div class="card-body">
+              <span class="english">Why should we conserve Energy? </span>
+              <span class="hindi"
+                >हमें ऊर्जा का संरक्षण क्यों करना चाहिए?
+              </span>
+              <span class="gujrati">શા માટે આપણે ઉર્જા બચાવવી જોઈએ? </span>
+            </div>
+          </a>
+
+          <a href="./benefits.html" class="menu-card card-3">
+            <div class="card-num">3</div>
+            <div class="card-body">
+              <span class="english">Benefits of Energy Conservation </span>
+              <span class="hindi">ऊर्जा संरक्षण के लाभ </span>
+              <span class="gujrati">ઉર્જા સંરક્ષણના ફાયદા </span>
+            </div>
+          </a>
+
+          <a href="./facts.html" class="menu-card card-4">
+            <div class="card-num">4</div>
+            <div class="card-body">
+              <span class="english">Energy Facts</span>
+              <span class="hindi">ऊर्जा से जुड़े तथ्य</span>
+              <span class="gujrati">ઊર્જા સંબંધિત હકીકતો</span>
+            </div>
+          </a>
+
+          <a href="./how.html" class="menu-card card-5">
+            <div class="card-num">5</div>
+            <div class="card-body">
+              <span class="english"> How can we conserve Energy? </span>
+              <span class="hindi">हम ऊर्जा कैसे बचा सकते हैं? </span>
+              <span class="gujrati">
+                આપણે ઉર્જાનું સંરક્ષણ કેવી રીતે કરી શકીએ?
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Menu: Pill Header — aligned with home/lang at top of viewport -->
+      <div class="title-pill" id="titlePill">
+        <span class="english">SAVE ENERGY</span>
+        <span class="hindi">ऊर्जा संरक्षण</span>
+        <span class="gujrati">ઊર્જા સંરક્ષણ </span>
+      </div>
+    </div>
+
+    <script src="./js/jquery-3.7.1.js"></script>
+    <script src="./js/custom.js"></script>
+    <script>
+      setTimeout(function () {
+        document.querySelector(".cycle").classList.add("ride");
+      }, 500);
+
+      // Stop earth spin when cycle animation ends (500ms start + 2000ms duration)
+      setTimeout(function () {
+        var earth = document.querySelector(".earth-img");
+        var matrix = window.getComputedStyle(earth).transform;
+        earth.style.animation = "none";
+        earth.style.transform = matrix;
+      }, 2500);
+
+      var ENTRANCE_DURATION = 3700;
+
+      setTimeout(function () {
+        document.getElementById("clickBtn").classList.add("visible");
+      }, ENTRANCE_DURATION);
+
+      function goToMenu() {
+        var btn = document.getElementById("clickBtn");
+        btn.style.pointerEvents = "none";
+
+        var FADE_ANIM = "fadeOut 0.45s ease forwards";
+
+        // Spin earth during exit
+        var earthEl = document.querySelector(".earth-img");
+        var matrix = window.getComputedStyle(earthEl).transform;
+        var vals = matrix.split("(")[1].split(")")[0].split(",");
+        var currentAngle = Math.round(
+          Math.atan2(parseFloat(vals[1]), parseFloat(vals[0])) *
+            (180 / Math.PI),
+        );
+        earthEl.style.animation = "none";
+        earthEl.style.transform = "rotate(" + currentAngle + "deg)";
+        earthEl.getBoundingClientRect(); // force reflow
+        earthEl.style.transition = "transform 0.6s ease-out";
+        earthEl.style.transform = "rotate(" + (currentAngle + 30) + "deg)";
+
+        // Cone suction: each .illus flies toward earth center and shrinks to zero
+        var earthRect = earthEl.getBoundingClientRect();
+        var earthCX = earthRect.left + earthRect.width * 0.5;
+        var earthCY = earthRect.top + earthRect.height * 0.25;
+
+        document.querySelectorAll(".illus").forEach(function (el) {
+          el.style.zIndex = "19";
+          var r = el.getBoundingClientRect();
+          var dx = earthCX - (r.left + r.width * 0.5);
+          var dy = earthCY - (r.top + r.height * 0.5);
+          el.style.transition =
+            "transform 0.75s cubic-bezier(0.4,0,1,1), opacity 0.6s ease-in";
+          el.style.transform = "translate(" + dx + "px," + dy + "px) scale(0)";
+          el.style.opacity = "0";
+        });
+
+        document.querySelectorAll(".tree").forEach(function (el) {
+          el.style.animation = FADE_ANIM;
+        });
+
+        ["cloud-1", "cloud-2", "cloud-3", "cloud-5"].forEach(function (cls) {
+          var el = document.querySelector("." + cls);
+          if (el) {
+            var r = el.getBoundingClientRect();
+            var dx = earthCX - (r.left + r.width * 0.5);
+            var dy = earthCY - (r.top + r.height * 0.5);
+            el.style.transition =
+              "transform 0.75s cubic-bezier(0.4,0,1,1), opacity 0.6s ease-in";
+            el.style.transform =
+              "translate(" + dx + "px," + dy + "px) scale(0)";
+            el.style.opacity = "0";
+          }
+        });
+
+        var titleEl = document.getElementById("titleLarge");
+        var tr = titleEl.getBoundingClientRect();
+        var tdx = earthCX - (tr.left + tr.width * 0.5);
+        var tdy = earthCY - (tr.top + tr.height * 0.5);
+        titleEl.style.transition =
+          "transform 0.65s cubic-bezier(0.4,0,1,1), opacity 0.5s ease-in";
+        titleEl.style.transform =
+          "translate(" + tdx + "px," + tdy + "px) scale(0)";
+        titleEl.style.opacity = "0";
+        btn.style.animation = FADE_ANIM;
+
+        setTimeout(function () {
+          document.getElementById("titlePill").classList.add("show");
+          document.getElementById("menuCards").classList.add("show");
+          var hb = document.getElementById("homeBtn");
+          hb.style.opacity = "1";
+          hb.style.pointerEvents = "auto";
+        }, 780);
+
+        // After all cards finish popping in, clear animation so hover transition is smooth
+        setTimeout(function () {
+          document.querySelectorAll(".menu-card").forEach(function (card) {
+            card.style.animation = "none";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0) scale(1)";
+          });
+        }, 780 + 700);
+      }
+    </script>
+  </body>
+</html>

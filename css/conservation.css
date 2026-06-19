@@ -1,0 +1,330 @@
+/* ── Variables ── */
+:root {
+  --green: #7bc821;
+  --green-dark: #3c6d00;
+  --white: #ffffff;
+  --blue-content: #bed2ff;
+  --title-shadow: 0 0.4vw 0.2vw rgba(0, 0, 0, 0.25);
+}
+
+/* ── Main Container ── */
+.main-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Sky ── */
+.bg-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* ── Earth Group ── */
+.earth-group {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 56.25vw;
+  overflow: visible;
+}
+
+/* ── Earth ── */
+.earth-img {
+  position: absolute;
+  left: 11.75%;
+  top: 33.7vw;
+  width: 76.8%;
+  height: auto;
+  z-index: 2;
+  transform: rotate(-60deg);
+  transition: transform 0.8s ease-in-out;
+}
+
+/* ── Clouds ── */
+.cloud {
+  position: absolute;
+  height: auto;
+  z-index: 1;
+}
+.cloud-L {
+  left: -2%;
+  top: 24vw;
+  width: 20%;
+  opacity: 0.9;
+}
+.cloud-R {
+  right: 8%;
+  top: 20vw;
+  width: 18%;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+/* ── Leaves ── */
+.leaf {
+  position: absolute;
+  width: 3%;
+  height: auto;
+  z-index: 3;
+}
+.leaf-1 {
+  left: 8%;
+  top: 8vw;
+  transform: rotate(45deg);
+}
+.leaf-2 {
+  left: 88%;
+  top: 6vw;
+  transform: rotate(-30deg);
+}
+.leaf-3 {
+  left: 5%;
+  top: 35vw;
+  transform: rotate(80deg);
+}
+.leaf-4 {
+  left: 90%;
+  top: 38vw;
+  transform: rotate(20deg);
+}
+
+/* ── Home Button ── */
+.home-btn {
+  position: absolute;
+  top: 2.25vw;
+  left: 2%;
+  width: 4.5%;
+  z-index: 9999;
+  display: block;
+  text-decoration: none;
+}
+.home-btn img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.3vw 0.2vw rgba(0, 0, 0, 0.3));
+}
+
+/* ── Language selector — green theme ── */
+#language {
+  border-color: var(--green) !important;
+  background: var(--white) !important;
+}
+#langSelect label span {
+  border-color: var(--green) !important;
+  color: var(--green) !important;
+  background: var(--white) !important;
+  font-family: "Nunito", sans-serif !important;
+}
+#langSelect input:checked + span {
+  background: var(--green) !important;
+  color: var(--white) !important;
+  border-color: var(--green) !important;
+}
+
+/* ── Page Title ── */
+.page-title {
+  position: absolute;
+  top: 2.25vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 1vw;
+  z-index: 10;
+  border: 0.3vw solid var(--white);
+  border-radius: 1.2vw;
+  padding: 0.3vw 2vw;
+  white-space: nowrap;
+}
+.title-text {
+  font-family: "Koulen", sans-serif;
+  font-size: clamp(1.2rem, 2.5vw, 5rem);
+  font-weight: 700;
+  color: var(--white);
+  text-shadow: var(--title-shadow);
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.title-flower {
+  width: 3vw;
+  height: auto;
+}
+
+/* ── Right Side Chapter Navigation ── */
+.side-nav {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8vw;
+  z-index: 20;
+}
+.side-nav .page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  width: 13vw;
+  height: 3.5vw;
+  background: var(--white);
+  padding: 0 0.3vw;
+  border-top-left-radius: 5vw;
+  border-bottom-left-radius: 5vw;
+  text-decoration: none;
+  transform: translateX(9.5vw);
+  transition: transform 0.4s ease;
+  box-shadow: -0.2vw 0.2vw 0.8vw rgba(0, 0, 0, 0.2);
+}
+.side-nav .page:hover {
+  transform: translateX(0);
+}
+.nav-num {
+  flex-shrink: 0;
+  width: 3vw;
+  height: 3vw;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Nunito", sans-serif;
+  font-weight: 800;
+  font-size: clamp(0.6rem, 1.2vw, 1.4rem);
+  color: var(--white);
+}
+.page-1 .nav-num,
+.page-2 .nav-num,
+.page-3 .nav-num,
+.page-4 .nav-num,
+.page-5 .nav-num {
+  background: var(--green);
+}
+.nav-text {
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  font-size: clamp(0.45rem, 0.9vw, 1rem);
+  color: #4d4d4d;
+  line-height: 1.2;
+  flex: 1;
+  text-align: center;
+}
+
+/* ── Slide Flower (top-left of video box) ── */
+.slide-flower {
+  position: absolute;
+  top: -4vw;
+  left: 1vw;
+  width: 7.5vw;
+  height: auto;
+  z-index: -3;
+  pointer-events: none;
+}
+
+/* ── Slide Group (image + desc together) ── */
+.slide-group {
+  position: absolute;
+  left: 50%;
+  top: 57%;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5vw;
+  z-index: 8;
+}
+
+/* ── Content Area ── */
+.content-area {
+  width: 100%;
+  height: 28vw;
+  display: flex;
+  align-items: center;
+  gap: 1vw;
+}
+
+/* ── Swiper Content Box ── */
+.content-swiper {
+  flex: 1;
+  height: 100%;
+  background: var(--blue-content);
+  border: 0.4vw solid var(--white);
+  border-radius: 2.5vw;
+  box-shadow: 0 0.25vw 0.5vw rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+.content-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+}
+.content-swiper .swiper-slide img,
+.content-swiper .swiper-slide video {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5vw;
+}
+
+/* ── Nav Arrows ── */
+.nav-arrow {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  width: 4vw;
+  height: 4vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0.3vw 0.35vw rgba(0, 0, 0, 0.3));
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease;
+}
+.nav-arrow img {
+  width: 100%;
+  height: auto;
+}
+.nav-arrow:hover {
+  filter: drop-shadow(0 0.3vw 0.5vw rgba(0, 0, 0, 0.5));
+  transform: scale(1.12);
+}
+.arrow-next img {
+  transform: scaleX(-1);
+}
+
+/* ── Description Box ── */
+.desc-box {
+  width: 100%;
+  height: 7vw;
+  min-height: 7vw;
+  background: #ffffff;
+  border: 0.15vw solid #ffffff;
+  border-radius: 2vw;
+  padding: 0.5vw 1.5vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: "Nunito", sans-serif;
+  font-size: clamp(0.75rem, 1.6vw, 1.8rem);
+  font-weight: 800;
+  color: var(--green-dark);
+  z-index: 10;
+}

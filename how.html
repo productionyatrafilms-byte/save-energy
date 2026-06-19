@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Conserve? - Save Energy</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./css/conservation.css" />
+  </head>
+  <body id="body">
+    <div id="langSelect">
+      <div id="language">
+        <label
+          ><input
+            type="radio"
+            onclick="val('English')"
+            name="lang"
+            id="en"
+            value="English"
+          /><span>E</span></label
+        >
+        <label
+          ><input
+            type="radio"
+            onclick="val('Hindi')"
+            name="lang"
+            id="hi"
+            value="Hindi"
+          /><span>H</span></label
+        >
+        <label
+          ><input
+            type="radio"
+            onclick="val('Gujrati')"
+            name="lang"
+            id="gu"
+            value="Gujrati"
+          /><span>G</span></label
+        >
+      </div>
+    </div>
+
+    <a href="./index.html" class="home-btn left-corners">
+      <img src="./assets/images/home button.png" alt="home" />
+    </a>
+
+    <div class="main-container">
+      <img src="./assets/images/bg.png" alt="" class="bg-sky" />
+
+      <div class="earth-group">
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-L" />
+        <img src="./assets/images/cloud.png" alt="" class="cloud cloud-R" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-1" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-2" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-3" />
+        <img src="./assets/images/leaf.png" alt="" class="leaf leaf-4" />
+        <img src="./assets/images/full.png" alt="" class="earth-img" />
+      </div>
+
+      <div class="page-title">
+        <span class="title-text english">HOW CAN WE CONSERVE ENERGY?</span>
+        <span class="title-text hindi">हम ऊर्जा कैसे बचा सकते हैं?</span>
+        <span class="title-text gujrati">
+          આપણે ઉર્જાનું સંરક્ષણ કેવી રીતે કરી શકીએ?</span
+        >
+      </div>
+
+      <nav class="side-nav">
+        <a href="./conservation.html" class="page page-1">
+          <div class="nav-num">1</div>
+          <div class="nav-text english">What is Energy Conservation?</div>
+          <div class="nav-text hindi">ऊर्जा संरक्षण क्या है?</div>
+          <div class="nav-text gujrati">ઉર્જા સંરક્ષણ શું છે?</div>
+        </a>
+        <a href="./why.html" class="page page-2">
+          <div class="nav-num">2</div>
+          <div class="nav-text english">Why should we conserve Energy?</div>
+          <div class="nav-text hindi">
+            हमें ऊर्जा का संरक्षण क्यों करना चाहिए?
+          </div>
+          <div class="nav-text gujrati">શા માટે આપણે ઉર્જા બચાવવી જોઈએ?</div>
+        </a>
+        <a href="./benefits.html" class="page page-3">
+          <div class="nav-num">3</div>
+          <div class="nav-text english">Benefits of Energy Conservation</div>
+          <div class="nav-text hindi">ऊर्जा संरक्षण के लाभ</div>
+          <div class="nav-text gujrati">ઉર્જા સંરક્ષણના ફાયદા</div>
+        </a>
+        <a href="./facts.html" class="page page-4">
+          <div class="nav-num">4</div>
+          <div class="nav-text english">Energy Facts</div>
+          <div class="nav-text hindi">ऊर्जा से जुड़े तथ्य</div>
+          <div class="nav-text gujrati">ઊર્જા સંબંધિત હકીકતો</div>
+        </a>
+        <a href="./how.html" class="page page-5 active">
+          <div class="nav-num">5</div>
+          <div class="nav-text english">How can we conserve Energy?</div>
+          <div class="nav-text hindi">हम ऊर्जा कैसे बचा सकते हैं?</div>
+          <div class="nav-text gujrati">
+            આપણે ઉર્જાનું સંરક્ષણ કેવી રીતે કરી શકીએ?
+          </div>
+        </a>
+      </nav>
+
+      <div class="slide-group">
+        <img src="./assets/images/flower.png" alt="" class="slide-flower" />
+        <div class="content-area">
+          <button class="nav-arrow arrow-prev" id="prevBtn">
+            <img src="./assets/images/prev.png" alt="Previous" />
+          </button>
+          <div class="swiper content-swiper">
+            <div class="swiper-wrapper" id="swiperWrapper"></div>
+          </div>
+          <button class="nav-arrow arrow-next" id="nextBtn">
+            <img src="./assets/images/next.png" alt="Next" />
+          </button>
+        </div>
+        <div class="desc-box">
+          <span class="desc-text"></span>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/jquery-3.7.1.js"></script>
+    <script src="./js/swiper-bundle.min.js"></script>
+    <script src="./js/custom.js"></script>
+    <script src="./js/data.js"></script>
+    <script src="./js/slider-earth.js"></script>
+    <script>
+      var wrapper = document.getElementById("swiperWrapper");
+      pageData.instead.forEach(function (s) {
+        var slide = document.createElement("div");
+        slide.className = "swiper-slide";
+        slide.dataset.en = s.en;
+        slide.dataset.hi = s.hi;
+        slide.dataset.gu = s.gu;
+        slide.innerHTML =
+          s.type === "video"
+            ? '<video src="' +
+              s.src +
+              '" autoplay loop muted playsinline></video>'
+            : '<img src="' + s.src + '" alt="' + s.alt + '" />';
+        wrapper.appendChild(slide);
+      });
+
+      function getLang() {
+        return sessionStorage.getItem("lang") || "English";
+      }
+      function updateDesc(slide) {
+        var lang = getLang();
+        var key = lang === "Hindi" ? "hi" : lang === "Gujrati" ? "gu" : "en";
+        document.querySelector(".desc-text").textContent =
+          slide.dataset[key] || "";
+      }
+
+      var swiper = new Swiper(".content-swiper", {
+        loop: false,
+        speed: 600,
+        grabCursor: true,
+        navigation: { nextEl: "#nextBtn", prevEl: "#prevBtn" },
+        on: {
+          init: function () {
+            document.getElementById("prevBtn").style.visibility = "hidden";
+            updateDesc(this.slides[this.activeIndex]);
+          },
+          slideChange: function () {
+            document.getElementById("prevBtn").style.visibility = this
+              .isBeginning
+              ? "hidden"
+              : "visible";
+            updateDesc(this.slides[this.activeIndex]);
+            rotateEarth(
+              this.activeIndex > this.previousIndex ? "next" : "prev",
+            );
+          },
+        },
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", function () {
+        if (swiper.isEnd) {
+          window.location.href = "./pranam.html";
+        }
+      });
+
+      var _origVal = window.val;
+      window.val = function (lang) {
+        _origVal(lang);
+        if (swiper) updateDesc(swiper.slides[swiper.activeIndex]);
+      };
+    </script>
+  </body>
+</html>

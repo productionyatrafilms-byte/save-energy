@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pranam - Save Energy</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .main-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Sky background */
+      .bg-sky {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+      }
+
+      /* Clouds */
+      .cloud {
+        position: absolute;
+        height: auto;
+        z-index: 3;
+      }
+      .cloud-L {
+        left: -3%;
+        top: 28%;
+        width: 22%;
+        opacity: 0.95;
+      }
+      .cloud-R {
+        right: -4%;
+        top: 22%;
+        width: 20%;
+        opacity: 0.9;
+      }
+
+      /* Leaves — small at top, large at bottom */
+      .leaf {
+        position: absolute;
+        height: auto;
+        z-index: 4;
+      }
+      .leaf-1 {
+        width: 3%;
+        left: 22%;
+        top: 6%;
+        transform: rotate(40deg);
+      }
+      .leaf-2 {
+        width: 3%;
+        left: 74%;
+        top: 5%;
+        transform: rotate(-25deg);
+      }
+      .leaf-3 {
+        width: 6%;
+        left: 30%;
+        bottom: 15%;
+        transform: rotate(80deg);
+        filter: blur(0.15vw);
+        z-index: 22;
+      }
+      .leaf-4 {
+        width: 10%;
+        right: 3%;
+        bottom: 5%;
+        transform: rotate(10deg);
+        filter: blur(0.25vw);
+      }
+
+      /* Back button — top-left */
+      .back-btn {
+        position: absolute;
+        top: 2.5vw;
+        left: 2%;
+        width: 4.5%;
+        z-index: 9999;
+        display: block;
+        text-decoration: none;
+      }
+      .back-btn img {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 0.3vw 0.2vw rgba(0, 0, 0, 0.2));
+      }
+
+      /* PG + HOME grouped */
+      .pg-group {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        z-index: 9;
+      }
+
+      .pg-card {
+        width: 32vw;
+        height: auto;
+        filter: drop-shadow(0 0.8vw 2vw rgba(0, 0, 0, 0.18));
+      }
+
+      .home-btn {
+        width: 16vw;
+        height: auto;
+        margin-top: -4.5vw;
+        text-decoration: none;
+        display: block;
+        cursor: pointer;
+        filter: drop-shadow(0 0.3vw 0.6vw rgba(0, 0, 0, 0.25));
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease;
+      }
+
+      .home-btn img {
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Sky -->
+      <img src="./assets/images/bg.png" alt="" class="bg-sky" />
+
+      <!-- Clouds -->
+      <img src="./assets/images/cloud.png" alt="" class="cloud cloud-L" />
+      <img src="./assets/images/cloud.png" alt="" class="cloud cloud-R" />
+
+      <!-- Leaves -->
+      <img src="./assets/images/leaf.png" alt="" class="leaf leaf-1" />
+      <img src="./assets/images/leaf.png" alt="" class="leaf leaf-2" />
+      <img src="./assets/images/leaf.png" alt="" class="leaf leaf-3" />
+      <img src="./assets/images/leaf.png" alt="" class="leaf leaf-4" />
+
+      <!-- Back button -->
+      <a href="./how.html" class="back-btn">
+        <img src="./assets/images/back.png" alt="Back" />
+      </a>
+
+      <!-- PG + Home grouped -->
+      <div class="pg-group">
+        <img src="./assets/images/PG.png" alt="Pranam" class="pg-card" />
+        <a href="./index.html" class="home-btn">
+          <img src="./assets/images/homebtn.png" alt="Home" />
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

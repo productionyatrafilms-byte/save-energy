@@ -9,11 +9,9 @@
 
 /* ── Main Container ── */
 .main-container {
-  position: fixed;
-  top: 0;
-  left: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
+  min-height: max(100vh, 56.25vw); /* at least the screen, and never shorter than the 16:9 artwork: scrolls when the window is smaller */
   overflow: hidden;
 }
 
@@ -147,7 +145,7 @@
 }
 .title-text {
   font-family: "Koulen", sans-serif;
-  font-size: clamp(1.2rem, 2.5vw, 5rem);
+  font-size: 2.5vw;
   font-weight: 700;
   color: var(--white);
   text-shadow: var(--title-shadow);
@@ -176,7 +174,8 @@
   align-items: center;
   gap: 0.6vw;
   width: 13vw;
-  height: 3.5vw;
+  height: auto;
+  min-height: 3.5vw;
   background: var(--white);
   padding: 0 0.3vw;
   border-top-left-radius: 5vw;
@@ -199,7 +198,7 @@
   justify-content: center;
   font-family: "Nunito", sans-serif;
   font-weight: 800;
-  font-size: clamp(0.6rem, 1.2vw, 1.4rem);
+  font-size: 1.2vw;
   color: var(--white);
 }
 .page-1 .nav-num,
@@ -212,7 +211,7 @@
 .nav-text {
   font-family: "Nunito", sans-serif;
   font-weight: 700;
-  font-size: clamp(0.45rem, 0.9vw, 1rem);
+  font-size: 0.9vw;
   color: #4d4d4d;
   line-height: 1.2;
   flex: 1;
@@ -312,7 +311,7 @@
 /* ── Description Box ── */
 .desc-box {
   width: 100%;
-  height: 7vw;
+  height: auto; /* grows with the text so it never spills out of the frame */
   min-height: 7vw;
   background: #ffffff;
   border: 0.15vw solid #ffffff;
@@ -323,8 +322,67 @@
   justify-content: center;
   text-align: center;
   font-family: "Nunito", sans-serif;
-  font-size: clamp(0.75rem, 1.6vw, 1.8rem);
+  font-size: 1.6vw; /* plain vw: scales with the window, no fixed minimum that overflows on small screens */
+  line-height: 1.3;
   font-weight: 800;
   color: var(--green-dark);
   z-index: 10;
+}
+
+/* ── Pranam arrow (arowAsset.png): last slide of the last subpoint, in place of the next arrow ── */
+.content-area {
+  position: relative;
+}
+.pranam-arrow {
+  position: absolute;
+  right: -10.5vw;
+  bottom: -9vw;
+  width: 8vw;
+  line-height: 0;
+  z-index: 30;
+  display: block;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-1.5vw);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+.pranam-arrow.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+  animation: pranamArrowNudge 1.4s ease-in-out 0.6s infinite;
+}
+.pranam-arrow:hover {
+  filter: brightness(1.1);
+}
+.pranam-arrow-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pranam-arrow-text {
+  position: absolute;
+  left: 46%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.6vw;
+  line-height: 1.6vw;
+  color: #fff;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pranam-arrow-text .hindi,
+.pranam-arrow-text .gujrati {
+  font-size: 1.4vw;
+}
+@keyframes pranamArrowNudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.6vw);
+  }
 }

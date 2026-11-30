@@ -123,6 +123,7 @@
     <script src="./js/jquery-3.7.1.js"></script>
     <script src="./js/swiper-bundle.min.js"></script>
     <script src="./js/custom.js"></script>
+    <script src="./js/sound.js"></script>
     <script src="./js/data.js"></script>
     <script src="./js/slider-earth.js"></script>
     <script>
@@ -137,7 +138,7 @@
           s.type === "video"
             ? '<video src="' +
               s.src +
-              '" autoplay loop muted playsinline></video>'
+              '" preload="none" autoplay loop muted playsinline></video>'
             : '<img src="' + s.src + '" alt="' + s.alt + '" />';
         wrapper.appendChild(slide);
       });
@@ -161,6 +162,7 @@
           init: function () {
             document.getElementById("prevBtn").style.visibility = "hidden";
             updateDesc(this.slides[this.activeIndex]);
+            updateVideoPreload(this);
           },
           slideChange: function () {
             document.getElementById("prevBtn").style.visibility = this
@@ -171,6 +173,7 @@
               ? "hidden"
               : "visible";
             updateDesc(this.slides[this.activeIndex]);
+            updateVideoPreload(this);
             rotateEarth(
               this.activeIndex > this.previousIndex ? "next" : "prev",
             );

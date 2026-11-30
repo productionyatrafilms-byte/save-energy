@@ -7,6 +7,13 @@
 
 html {
     height: 100%;
+    scrollbar-width: none; /* Firefox: still scrolls, scrollbar not shown */
+    -ms-overflow-style: none;
+}
+
+/* Chrome / Edge / Safari: hide the scrollbar but keep scrolling */
+::-webkit-scrollbar {
+    display: none;
 }
 
 body {
@@ -36,7 +43,7 @@ body {
 
 #langSelect {
     position: absolute;
-    top: 4%;
+    top: 2.25vw; /* same line as the home button and title; a % of the page height made it move with the window */
     right: 2%;
     z-index: 999999;
 }

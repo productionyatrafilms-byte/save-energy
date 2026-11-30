@@ -115,6 +115,15 @@
           <button class="nav-arrow arrow-next" id="nextBtn">
             <img src="./assets/images/next.png" alt="Next" />
           </button>
+          <!-- Last slide of the last subpoint: Pranam arrow replaces the next arrow -->
+          <a href="./pranam.html" class="pranam-arrow" id="pranamArrow">
+            <img src="./assets/images/arowAsset.png" alt="Pranam" class="pranam-arrow-img" />
+            <span class="pranam-arrow-text"
+              ><span class="english">Pranam</span
+              ><span class="hindi">प्रणाम</span
+              ><span class="gujrati">પ્રણામ</span></span
+            >
+          </a>
         </div>
         <div class="desc-box">
           <span class="desc-text"></span>
@@ -125,6 +134,7 @@
     <script src="./js/jquery-3.7.1.js"></script>
     <script src="./js/swiper-bundle.min.js"></script>
     <script src="./js/custom.js"></script>
+    <script src="./js/sound.js"></script>
     <script src="./js/data.js"></script>
     <script src="./js/slider-earth.js"></script>
     <script>
@@ -139,7 +149,7 @@
           s.type === "video"
             ? '<video src="' +
               s.src +
-              '" autoplay loop muted playsinline></video>'
+              '" preload="none" autoplay loop muted playsinline></video>'
             : '<img src="' + s.src + '" alt="' + s.alt + '" />';
         wrapper.appendChild(slide);
       });
@@ -154,6 +164,16 @@
           slide.dataset[key] || "";
       }
 
+      // Last slide: hide the next arrow and show the Pranam arrow in its place
+      function updatePranamArrow(sw) {
+        document.getElementById("nextBtn").style.visibility = sw.isEnd
+          ? "hidden"
+          : "visible";
+        document
+          .getElementById("pranamArrow")
+          .classList.toggle("is-visible", sw.isEnd);
+      }
+
       var swiper = new Swiper(".content-swiper", {
         loop: false,
         speed: 600,
@@ -162,14 +182,18 @@
         on: {
           init: function () {
             document.getElementById("prevBtn").style.visibility = "hidden";
+            updatePranamArrow(this);
             updateDesc(this.slides[this.activeIndex]);
+            updateVideoPreload(this);
           },
           slideChange: function () {
             document.getElementById("prevBtn").style.visibility = this
               .isBeginning
               ? "hidden"
               : "visible";
+            updatePranamArrow(this);
             updateDesc(this.slides[this.activeIndex]);
+            updateVideoPreload(this);
             rotateEarth(
               this.activeIndex > this.previousIndex ? "next" : "prev",
             );
@@ -177,11 +201,6 @@
         },
       });
 
-      document.getElementById("nextBtn").addEventListener("click", function () {
-        if (swiper.isEnd) {
-          window.location.href = "./pranam.html";
-        }
-      });
 
       var _origVal = window.val;
       window.val = function (lang) {

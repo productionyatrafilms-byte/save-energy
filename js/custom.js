@@ -65,3 +65,17 @@ function val(selectedLang) {
     }
 
 }
+/* Slide videos: the active slide preloads and plays, the inactive ones do not preload and stay paused */
+function updateVideoPreload(sw) {
+  sw.slides.forEach(function (slide, i) {
+    var video = slide.querySelector("video");
+    if (!video) return;
+    if (i === sw.activeIndex) {
+      video.preload = "auto";
+      video.play().catch(function () {});
+    } else {
+      video.preload = "none";
+      video.pause();
+    }
+  });
+}

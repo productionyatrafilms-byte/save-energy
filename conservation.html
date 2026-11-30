@@ -128,6 +128,7 @@
     <script src="./js/jquery-3.7.1.js"></script>
     <script src="./js/swiper-bundle.min.js"></script>
     <script src="./js/custom.js"></script>
+    <script src="./js/sound.js"></script>
     <script src="./js/data.js"></script>
     <script src="./js/slider-earth.js"></script>
     <script>
@@ -143,7 +144,7 @@
           s.type === "video"
             ? '<video src="' +
               s.src +
-              '" autoplay loop muted playsinline></video>'
+              '" preload="none" autoplay loop muted playsinline></video>'
             : '<img src="' + s.src + '" alt="' + s.alt + '" />';
         wrapper.appendChild(slide);
       });
@@ -166,6 +167,7 @@
         on: {
           init: function () {
             updateDesc(this.slides[this.activeIndex]);
+            updateVideoPreload(this);
           },
         },
       });

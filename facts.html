@@ -59,47 +59,12 @@
       </div>
 
       <div class="page-title">
-        <span class="title-text english">ENERGY FACTS</span>
+        <span class="title-text english">Energy Facts</span>
         <span class="title-text hindi">ऊर्जा से जुड़े तथ्य</span>
         <span class="title-text gujrati">ઊર્જા સંબંધિત હકીકતો</span>
       </div>
 
-      <nav class="side-nav">
-        <a href="./conservation.html" class="page page-1">
-          <div class="nav-num">1</div>
-          <div class="nav-text english">What is Energy Conservation?</div>
-          <div class="nav-text hindi">ऊर्जा संरक्षण क्या है?</div>
-          <div class="nav-text gujrati">ઉર્જા સંરક્ષણ શું છે?</div>
-        </a>
-        <a href="./why.html" class="page page-2">
-          <div class="nav-num">2</div>
-          <div class="nav-text english">Why should we conserve Energy?</div>
-          <div class="nav-text hindi">
-            हमें ऊर्जा का संरक्षण क्यों करना चाहिए?
-          </div>
-          <div class="nav-text gujrati">શા માટે આપણે ઉર્જા બચાવવી જોઈએ?</div>
-        </a>
-        <a href="./benefits.html" class="page page-3">
-          <div class="nav-num">3</div>
-          <div class="nav-text english">Benefits of Energy Conservation</div>
-          <div class="nav-text hindi">ऊर्जा संरक्षण के लाभ</div>
-          <div class="nav-text gujrati">ઉર્જા સંરક્ષણના ફાયદા</div>
-        </a>
-        <a href="./facts.html" class="page page-4 active">
-          <div class="nav-num">4</div>
-          <div class="nav-text english">Energy Facts</div>
-          <div class="nav-text hindi">ऊर्जा से जुड़े तथ्य</div>
-          <div class="nav-text gujrati">ઊર્જા સંબંધિત હકીકતો</div>
-        </a>
-        <a href="./how.html" class="page page-5">
-          <div class="nav-num">5</div>
-          <div class="nav-text english">How can we conserve Energy?</div>
-          <div class="nav-text hindi">हम ऊर्जा कैसे बचा सकते हैं?</div>
-          <div class="nav-text gujrati">
-            આપણે ઉર્જાનું સંરક્ષણ કેવી રીતે કરી શકીએ?
-          </div>
-        </a>
-      </nav>
+      <nav class="side-nav"></nav>
 
       <div class="slide-group">
         <img src="./assets/images/flower.png" alt="" class="slide-flower" />
@@ -127,6 +92,7 @@
     <script src="./js/data.js"></script>
     <script src="./js/slider-earth.js"></script>
     <script>
+      renderSideNav(3);
       var wrapper = document.getElementById("swiperWrapper");
       pageData.effects.forEach(function (s) {
         var slide = document.createElement("div");

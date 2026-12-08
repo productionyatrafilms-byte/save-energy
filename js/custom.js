@@ -65,6 +65,27 @@ function val(selectedLang) {
     }
 
 }
+/* Build the side navbar from pageData.sideNav (js/data.js). activeIndex is 0-based. */
+function renderSideNav(activeIndex) {
+  var nav = document.querySelector(".side-nav");
+  if (!nav || !window.pageData) return;
+  nav.innerHTML = pageData.sideNav
+    .map(function (item, i) {
+      return (
+        '<a href="' + item.href + '" class="page page-' + (i + 1) +
+        (i === activeIndex ? " active" : "") + '">' +
+        '<div class="nav-num">' + (i + 1) + "</div>" +
+        '<div class="nav-text english">' + item.en + "</div>" +
+        '<div class="nav-text hindi">' + item.hi + "</div>" +
+        '<div class="nav-text gujrati">' + item.gu + "</div>" +
+        "</a>"
+      );
+    })
+    .join("");
+  // newly added text nodes need the current language show/hide applied
+  val(sessionStorage.getItem("lang") || "English");
+}
+
 /* Slide videos: the active slide preloads and plays, the inactive ones do not preload and stay paused */
 function updateVideoPreload(sw) {
   sw.slides.forEach(function (slide, i) {

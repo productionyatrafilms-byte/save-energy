@@ -100,3 +100,21 @@ function updateVideoPreload(sw) {
     }
   });
 }
+
+/* Page headings and home menu cards take their text from pageData.sideNav (js/data.js),
+   so editing data.js updates them too. */
+document.addEventListener("DOMContentLoaded", function () {
+  if (!window.pageData) return;
+  var page = window.location.pathname.split("/").pop().replace(".html", "");
+  pageData.sideNav.forEach(function (item) {
+    var file = item.href.replace("./", "").replace(".html", "");
+    var targets = [document.querySelector('.menu-card[href="' + item.href + '"] .card-body')];
+    if (file === page) targets.push(document.querySelector(".page-title"));
+    targets.forEach(function (box) {
+      if (!box) return;
+      box.querySelector(".english").textContent = item.en;
+      box.querySelector(".hindi").textContent = item.hi;
+      box.querySelector(".gujrati").textContent = item.gu;
+    });
+  });
+});

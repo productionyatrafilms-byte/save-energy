@@ -5,7 +5,7 @@ var pageData = {
       href: "./conservation.html",
       en: "What is Energy Conservation?",
       hi: "ऊर्जा संरक्षण क्या है?",
-      gu: "ઉર્જા સંરક્ષણ શું છે?",
+      gu: "ઊર્જા  સંરક્ષણ શું છે?",
     },
     {
       href: "./why.html",
@@ -17,7 +17,7 @@ var pageData = {
       href: "./benefits.html",
       en: "Benefits of Energy Conservation",
       hi: "ऊर्जा संरक्षण के लाभ",
-      gu: "ઉર્જા સંરક્ષણના ફાયદા",
+      gu: "ઊર્જા  સંરક્ષણના ફાયદા",
     },
     {
       href: "./facts.html",
@@ -40,7 +40,7 @@ var pageData = {
       alt: "Conservation 1",
       en: "Energy conservation is the conscious decision to use less energy.",
       hi: "ऊर्जा संरक्षण ऊर्जा का कम उपयोग करने का एक जागरूक निर्णय है। ",
-      gu: "ઉર્જા સંરક્ષણ એ ઓછી ઉર્જાનો ઉપયોગ કરવાનો જાગૃત નિર્ણય છે.",
+      gu: "ઊર્જા  સંરક્ષણ એ ઓછી ઊર્જા નો ઉપયોગ કરવાનો જાગૃત નિર્ણય છે.",
     },
   ],
 

@@ -106,6 +106,7 @@
     <script src="./js/sound.js"></script>
     <script src="./js/data.js"></script>
     <script src="./js/slider-earth.js"></script>
+    <script src="./js/watch-video.js"></script>
     <script>
       renderSideNav(4);
       var wrapper = document.getElementById("swiperWrapper");
@@ -123,6 +124,14 @@
             : '<img src="' + s.src + '" alt="' + s.alt + '" />';
         wrapper.appendChild(slide);
       });
+
+      // Watch video button: beside the frame, for the second slide only
+      document.querySelector(".content-area").insertAdjacentHTML(
+        "beforeend",
+        watchButtonHtml("./assets/videos/ext2.mp4", "watch-slide"),
+      );
+      val(sessionStorage.getItem("lang") || "English");
+      document.querySelector(".watch-slide").style.display = "none";
 
       function getLang() {
         return sessionStorage.getItem("lang") || "English";
@@ -157,6 +166,8 @@
             updateVideoPreload(this);
           },
           slideChange: function () {
+            document.querySelector(".watch-slide").style.display =
+              this.activeIndex === 1 ? "" : "none";
             document.getElementById("prevBtn").style.visibility = this
               .isBeginning
               ? "hidden"

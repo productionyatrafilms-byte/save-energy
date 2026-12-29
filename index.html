@@ -161,6 +161,16 @@
         </div>
       </div>
 
+      <!-- Watch video: bottom left -->
+      <button type="button" class="watch-btn watch-home" data-watch="./assets/videos/ext1.mp4">
+        <img src="./assets/images/watchvideo.png" alt="" />
+        <span class="watch-text">
+          <span class="english">Watch Video</span>
+          <span class="hindi">वीडियो देखें</span>
+          <span class="gujrati">વિડિયો જુઓ</span>
+        </span>
+      </button>
+
       <!-- Menu: Pill Header — aligned with home/lang at top of viewport -->
       <div class="title-pill" id="titlePill">
         <span class="english">SAVE ENERGY</span>
@@ -172,6 +182,7 @@
     <script src="./js/jquery-3.7.1.js"></script>
     <script src="./js/custom.js"></script>
     <script src="./js/sound.js"></script>
+    <script src="./js/watch-video.js"></script>
     <script>
       setTimeout(function () {
         document.querySelector(".cycle").classList.add("ride");
@@ -194,6 +205,9 @@
       function goToMenu() {
         var btn = document.getElementById("clickBtn");
         btn.style.pointerEvents = "none";
+
+        // The watch video button belongs to the first screen only
+        document.querySelector(".watch-home").style.display = "none";
 
         var FADE_ANIM = "fadeOut 0.45s ease forwards";
 
